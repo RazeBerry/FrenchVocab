@@ -18,11 +18,13 @@ in `reports/` and is linked from the rule it supports.
   are in `reports/providers/2026-10-29_gemini_3.8_default.md`,
   `reports/providers/2026-11-18_gemini_4_hydrogen_default.md` and
   `reports/providers/2026-12-18_gemini_helium_default.md`.
-- The Google Gen AI Python SDK is constrained to `>=2.25.0,<3.0.0`. The floor
-  is the version the panel measured
-  (`reports/providers/2026-09-28_genai_2.25_floor.md`); the upper bound follows
-  Google's published warning that direct model-call behavior changes in the
-  next major.
+- The Google Gen AI Python SDK is constrained to `>=3.12.0,<4.0.0`. The floor
+  is the version checked against the application's client
+  (`reports/providers/2026-12-18_genai_3.12_floor.md`, which supersedes
+  `reports/providers/2026-09-28_genai_2.25_floor.md`); the upper bound is there
+  because a major release can change direct model-call behavior, as 3.0 did.
+  The client uses the SDK's default API version (`v1`), which does not serve
+  the `-latest` model aliases and some preview models.
 - Gemini generation is atomic because every application caller consumes a full
   response before using it. Each application action makes exactly one generation
   request to the selected model. SDK retries are disabled (`attempts=1`), there
